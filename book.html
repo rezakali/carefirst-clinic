@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en-IN" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book an appointment | CareFirst Clinic, Shillong (concept)</title>
+<meta name="description" content="Book a doctor at the sample clinic: choose a doctor, pick a date on the calendar and a free time, and get a token number. Concept website by Ember Codes.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#E6F4F1">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="sos"><div class="wrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg><span><b>In an emergency, call 108.</b> CareFirst is an outpatient clinic and has no emergency unit.</span></div></div>
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="logo" href="index.html" aria-label="CareFirst Clinic, home"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 60">
+  <rect x="17" y="4" width="20" height="52" rx="10" fill="#0E7C7B"/>
+  <rect x="1" y="20" width="52" height="20" rx="10" fill="#0E7C7B"/>
+  <path d="M27 40 c-7 -5 -11 -8.5 -11 -13 a5.5 5.5 0 0 1 11 -2 a5.5 5.5 0 0 1 11 2 c0 4.5 -4 8 -11 13 z" fill="#FF8A7A"/>
+  <text x="64" y="33" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="-.6" textLength="128" lengthAdjust="spacingAndGlyphs" fill="currentColor">CareFirst</text>
+  <text x="65" y="50" font-family="Manrope, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="2.8" textLength="148" lengthAdjust="spacingAndGlyphs" fill="#0E7C7B">CLINIC · SHILLONG</text>
+</svg>
+</a>
+    <button class="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="index.html">Home</a><a href="doctors.html">Doctors</a><a href="packages.html">Health checks</a><span class="open" style="margin:0 6px"><i></i><span>Hours</span></span><a class="btn btn-sm" href="book.html">Book appointment</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head"><div class="wrap"><p class="crumbs"><a href="index.html">Home</a> / Book</p><h1>Book an appointment</h1><p>Three quick steps. No account, no payment now: you pay at the clinic.</p></div></section>
+<div class="wrap book">
+  <form id="booking" novalidate onsubmit="return false">
+    <section class="stage"><h2><i>1</i>Choose a doctor</h2>
+      <label class="field" style="margin-bottom:14px"><span>Department</span><select id="b-spec"><option value="">All departments</option><option value="gp">General medicine</option><option value="peds">Paediatrics</option><option value="gyn">Gynaecology</option><option value="ortho">Orthopaedics</option><option value="derm">Dermatology</option><option value="ent">ENT</option><option value="dental">Dentistry</option><option value="physio">Physiotherapy</option></select></label>
+      <div class="docpick" id="b-docs" role="radiogroup" aria-label="Doctor"></div></section>
+    <section class="stage locked"><h2><i>2</i>Pick a date and time</h2><p class="hint">Choose a doctor first.</p>
+      <div class="month-nav"><button type="button" id="cal-prev" aria-label="Previous month">‹</button><b id="cal-title" aria-live="polite"></b><button type="button" id="cal-next" aria-label="Next month">›</button></div>
+      <div class="cal" id="cal"></div><div class="legend"><span><i></i>Free days</span><span><i class="t"></i>Today</span></div>
+      <span class="qlabel" style="margin-top:22px">Free times</span><div class="slots" id="b-slots" role="group" aria-label="Time"></div></section>
+    <section class="stage locked"><h2><i>3</i>Patient details</h2><p class="hint">Pick a time first.</p><div class="form2">
+      <label class="field"><span>Patient’s name</span><input name="pname" autocomplete="name" required></label>
+      <label class="field"><span>Age</span><input name="age" type="number" min="0" max="120" inputmode="numeric" required></label>
+      <label class="field"><span>Mobile</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit number" required></label>
+      <fieldset class="field" style="border:0;padding:0;margin:0"><legend style="font-weight:700;font-size:14px;color:var(--teal-dd);margin-bottom:6px">First visit here?</legend><div class="radio-row"><label><input type="radio" name="first" value="yes" checked> Yes</label><label><input type="radio" name="first" value="no"> No</label></div></fieldset>
+      <label class="field full"><span>What would you like help with? <small style="font-weight:500;color:var(--muted)">(optional)</small></span><textarea name="reason" rows="3"></textarea></label></div></section>
+  </form>
+  <aside class="summary" aria-live="polite"><h2>Your appointment</h2><div class="who" id="s-who"></div>
+    <dl><dt>Date</dt><dd id="s-date">—</dd><dt>Time</dt><dd id="s-time">—</dd><dt>Patient</dt><dd id="s-patient">—</dd><dt>Fee</dt><dd id="s-fee">—</dd></dl>
+    <button class="btn" type="button" id="s-go" disabled>Confirm appointment</button><p>Free to cancel or change up to two hours before.</p></aside>
+</div>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><a class="logo" href="index.html" aria-label="CareFirst Clinic"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 60">
+  <rect x="17" y="4" width="20" height="52" rx="10" fill="#0E7C7B"/>
+  <rect x="1" y="20" width="52" height="20" rx="10" fill="#0E7C7B"/>
+  <path d="M27 40 c-7 -5 -11 -8.5 -11 -13 a5.5 5.5 0 0 1 11 -2 a5.5 5.5 0 0 1 11 2 c0 4.5 -4 8 -11 13 z" fill="#FF8A7A"/>
+  <text x="64" y="33" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="-.6" textLength="128" lengthAdjust="spacingAndGlyphs" fill="currentColor">CareFirst</text>
+  <text x="65" y="50" font-family="Manrope, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="2.8" textLength="148" lengthAdjust="spacingAndGlyphs" fill="#0E7C7B">CLINIC · SHILLONG</text>
+</svg>
+</a><p>A family clinic in Laitumkhrah with nine doctors, a lab and a pharmacy under one roof. Walk in, or book a time and skip the queue.</p></div>
+      <div><p class="foot-h">Visit</p><ul><li>Dhankheti Road, Laitumkhrah</li><li>Shillong, Meghalaya 793003</li><li>Lift and ramp at the entrance</li></ul></div>
+      <div><p class="foot-h">Contact</p><ul><li><a href="mailto:care@carefirstshillong.com">care@carefirstshillong.com</a></li><li>+91 364 250 3817</li><li>Reports by email or WhatsApp</li></ul></div>
+      <div><p class="foot-h">Hours</p><ul><li>Mon – Sat: 8 am – 8 pm</li><li>Sunday: 9 am – 1 pm</li><li>Lab: from 7:30 am</li></ul></div>
+    </div>
+    <div class="concept"><span>Concept website designed by <a href="https://embercodes.com/?utm_source=concept-site&utm_medium=referral&utm_campaign=carefirst-clinic">Ember Codes</a>. CareFirst Clinic is not a real clinic; doctors, fees, packages, reviews and contact details are samples. This site gives no medical advice.</span><span>&copy; <span id="year">2026</span> Ember Codes</span></div>
+  </div>
+</footer>
+<script type="application/json" id="doc-data">[{"id": "lyngdoh", "name": "Dr. Ibasara Lyngdoh", "short": "Dr. Lyngdoh", "spec": "gp", "specName": "General medicine", "quals": "MBBS, MD (General Medicine)", "years": 14, "days": [0, 1, 2, 3, 4, 5, 6], "sess": "both", "langs": ["English", "Khasi", "Hindi"], "fee": 500, "color": "#D2EDE7", "ini": "IL", "dayText": "Every day", "keys": "fever cold cough diabetes sugar blood pressure bp infection"}, {"id": "syiem", "name": "Dr. Wanbha Syiem", "short": "Dr. Syiem", "spec": "gp", "specName": "General medicine", "quals": "MBBS", "years": 6, "days": [1, 2, 3, 4, 5, 6], "sess": "pm", "langs": ["English", "Khasi"], "fee": 400, "color": "#E3E8FB", "ini": "WS", "dayText": "Mon–Sat", "keys": "fever cold cough diabetes sugar blood pressure bp infection"}, {"id": "sen", "name": "Dr. Arnab Sen", "short": "Dr. Sen", "spec": "peds", "specName": "Paediatrics", "quals": "MBBS, DCH (Child Health)", "years": 11, "days": [1, 3, 5], "sess": "both", "langs": ["English", "Bengali", "Hindi"], "fee": 600, "color": "#FDF0D0", "ini": "AS", "dayText": "Mon, Wed, Fri", "keys": "child baby kid vaccination vaccine growth"}, {"id": "kharkongor", "name": "Dr. Meera Kharkongor", "short": "Dr. Kharkongor", "spec": "gyn", "specName": "Gynaecology", "quals": "MBBS, MS (Obstetrics and Gynaecology)", "years": 16, "days": [2, 4, 6], "sess": "both", "langs": ["English", "Khasi", "Hindi"], "fee": 700, "color": "#FFE1DB", "ini": "MK", "dayText": "Tue, Thu, Sat", "keys": "women pregnancy periods pcos pap"}, {"id": "das", "name": "Dr. Rohan Das", "short": "Dr. Das", "spec": "ortho", "specName": "Orthopaedics", "quals": "MBBS, MS (Orthopaedics)", "years": 9, "days": [1, 4], "sess": "pm", "langs": ["English", "Assamese", "Hindi"], "fee": 700, "color": "#E8DEF8", "ini": "RD", "dayText": "Mon, Thu", "keys": "bone joint back knee fracture sprain"}, {"id": "nongrum", "name": "Dr. Pynshai Nongrum", "short": "Dr. Nongrum", "spec": "derm", "specName": "Dermatology", "quals": "MBBS, MD (Dermatology)", "years": 7, "days": [3, 6], "sess": "am", "langs": ["English", "Khasi"], "fee": 600, "color": "#D2EDE7", "ini": "PN", "dayText": "Wed, Sat", "keys": "skin hair nails acne rash allergy"}, {"id": "ahmed", "name": "Dr. Farah Ahmed", "short": "Dr. Ahmed", "spec": "ent", "specName": "ENT", "quals": "MBBS, MS (ENT)", "years": 10, "days": [2, 5], "sess": "both", "langs": ["English", "Hindi", "Assamese"], "fee": 600, "color": "#FFE1DB", "ini": "FA", "dayText": "Tue, Fri", "keys": "ear nose throat sinus hearing tonsils"}, {"id": "marak", "name": "Dr. Kenneth Marak", "short": "Dr. Marak", "spec": "dental", "specName": "Dentistry", "quals": "BDS, MDS (Conservative Dentistry)", "years": 12, "days": [1, 2, 3, 4, 5], "sess": "both", "langs": ["English", "Garo", "Hindi"], "fee": 400, "color": "#FDF0D0", "ini": "KM", "dayText": "Mon–Fri", "keys": "teeth tooth gums dental cleaning root canal"}, {"id": "rai", "name": "Sunita Rai", "short": "Sunita", "spec": "physio", "specName": "Physiotherapy", "quals": "BPT, MPT (Physiotherapy)", "years": 8, "days": [1, 2, 3, 4, 5, 6], "sess": "both", "langs": ["English", "Nepali", "Hindi"], "fee": 500, "color": "#E3E8FB", "ini": "SR", "dayText": "Mon–Sat", "keys": "back pain rehab rehabilitation sports injury exercise"}]</script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

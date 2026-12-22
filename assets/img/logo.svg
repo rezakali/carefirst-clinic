@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 232 60">
+  <rect x="17" y="4" width="20" height="52" rx="10" fill="#0E7C7B"/>
+  <rect x="1" y="20" width="52" height="20" rx="10" fill="#0E7C7B"/>
+  <path d="M27 40 c-7 -5 -11 -8.5 -11 -13 a5.5 5.5 0 0 1 11 -2 a5.5 5.5 0 0 1 11 2 c0 4.5 -4 8 -11 13 z" fill="#FF8A7A"/>
+  <text x="64" y="33" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="27" font-weight="800" letter-spacing="-.6" textLength="128" lengthAdjust="spacingAndGlyphs" fill="currentColor">CareFirst</text>
+  <text x="65" y="50" font-family="Manrope, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="2.8" textLength="148" lengthAdjust="spacingAndGlyphs" fill="#0E7C7B">CLINIC · SHILLONG</text>
+</svg>
